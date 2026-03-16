@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sarkar Seva Portal | Govt of Mockland</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f7f6; color: #333; margin: 0; padding: 20px; }
+        .container { max-width: 600px; margin: 50px auto; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        h1 { color: #2c3e50; text-align: center; border-bottom: 2px solid #3498db; padding-bottom: 10px; }
+        .form-group { margin-bottom: 20px; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; }
+        input[type="text"], input[type="number"], select { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px; box-sizing: border-box; }
+        button { background-color: #3498db; color: white; border: none; padding: 12px 20px; border-radius: 4px; cursor: pointer; width: 100%; font-size: 16px; transition: background 0.3s; }
+        button:hover { background-color: #2980b9; }
+        .success-msg { display: none; color: #27ae60; background: #e8f8f0; padding: 15px; border-radius: 4px; margin-top: 20px; text-align: center; border: 1px solid #27ae60; }
+        .badge { display: inline-block; background: #e67e22; color: white; padding: 2px 8px; border-radius: 10px; font-size: 12px; margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="badge">Official Mock Portal</div>
+    <h1>Scheme Application Form</h1>
+    <form id="schemeForm">
+        <div class="form-group">
+            <label for="fullName">Full Name (as per Aadhaar)</label>
+            <input type="text" id="fullName" name="fullName" required placeholder="Enter full name">
+        </div>
+        <div class="form-group">
+            <label for="age">Age</label>
+            <input type="number" id="age" name="age" required placeholder="Enter age">
+        </div>
+        <div class="form-group">
+            <label for="gender">Gender</label>
+            <select id="gender" name="gender" required>
+                <option value="">Select Gender</option>
+                <option value="male">Male</option>
+                <option value="female">Female</option>
+                <option value="other">Other</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="state">State</label>
+            <select id="state" name="state" required>
+                <option value="">Select State</option>
+                <option value="MH">Maharashtra</option>
+                <option value="UP">Uttar Pradesh</option>
+                <option value="RJ">Rajasthan</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="income">Annual Income (INR)</label>
+            <input type="number" id="income" name="income" required placeholder="Enter annual income">
+        </div>
+        <button type="submit" id="submitBtn">Submit Application</button>
+    </form>
+
+    <div id="successMsg" class="success-msg">
+        <h3>Application Submitted!</h3>
+        <p>Your Application Reference Number is: <strong id="ackNumber">ACK-MOCK-12345</strong></p>
+        <p>Please save this number for future reference.</p>
+    </div>
+</div>
+
+<script>
+    document.getElementById('schemeForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const ack = 'ACK-' + Math.random().toString(36).substr(2, 9).toUpperCase();
+        document.getElementById('ackNumber').innerText = ack;
+        document.getElementById('schemeForm').style.display = 'none';
+        document.getElementById('successMsg').style.display = 'block';
+    });
+</script>
+
+</body>
+</html>

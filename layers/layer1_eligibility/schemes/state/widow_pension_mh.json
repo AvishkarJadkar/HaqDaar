@@ -1,0 +1,20 @@
+{
+  "id": "widow_pension_mh",
+  "name": "Sanjay Gandhi Niradhar Yojana",
+  "state": "MH",
+  "category": ["widow", "pension", "social_security"],
+  "eligibility": {
+    "gender": "female",
+    "marital_status": "widow",
+    "age_min": 18,
+    "income_max": 21000,
+    "state": "MH",
+    "has_aadhaar": true
+  },
+  "benefit": "₹600/month",
+  "annual_value": 7200,
+  "application_url": "https://aaplesarkar.mahaonline.gov.in",
+  "documents_required": ["aadhaar", "death_certificate", "bank_passbook"],
+  "processing_days_sla": 45,
+  "rti_authority": "District Social Welfare Officer"
+}

@@ -1,0 +1,26 @@
+import asyncio
+from core.state import UserProfile, ConversationSession
+from core.orchestrator import Orchestrator
+from config import settings
+
+async def main():
+    print(f"Testing Orchestrator with Groq API Key length: {len(settings.GROQ_API_KEY)}")
+    
+    orch = Orchestrator()
+    session = ConversationSession(user_id="test_user_1")
+    profile = UserProfile(user_id="test_user_1")
+    
+    messages = [
+        "hi, i need help",
+        "i am a 55 year old widow from maharashtra. my husband passed away recently and i have a bpl card.",
+        "yes, please apply for the widow pension for me."
+    ]
+    
+    for msg in messages:
+        print(f"\n--- User: {msg}")
+        response, next_state = await orch.process_message(session, profile, msg)
+        print(f"--- Agent (State: {next_state}):\n{response}")
+        print(f"Current Profile: {profile.model_dump_json(exclude_none=True)}")
+
+if __name__ == "__main__":
+    asyncio.run(main())

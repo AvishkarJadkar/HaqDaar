@@ -1,0 +1,17 @@
+{
+  "id": "pm_awas_yojana",
+  "name": "Pradhan Mantri Awas Yojana - Gramin",
+  "state": "ALL",
+  "category": ["housing", "infrastructure", "bpl"],
+  "eligibility": {
+    "income_max": 50000,
+    "has_pucca_house": false,
+    "age_min": 18
+  },
+  "benefit": "₹1,20,000 for house construction",
+  "annual_value": 120000,
+  "application_url": "https://pmayg.nic.in",
+  "documents_required": ["aadhaar", "job_card", "bank_passbook", "swachh_bharat_mission_number"],
+  "processing_days_sla": 90,
+  "rti_authority": "Block Development Officer"
+}
